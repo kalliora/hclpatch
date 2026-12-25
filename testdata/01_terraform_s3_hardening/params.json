@@ -1,0 +1,6 @@
+{
+  "env": "prod",
+  "extra_tags": {
+    "CostCenter": "platform"
+  }
+}

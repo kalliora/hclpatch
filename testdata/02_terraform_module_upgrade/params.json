@@ -1,0 +1,6 @@
+{
+  "source_prefix": "terraform-aws-modules/vpc/",
+  "new_version": "5.8.0",
+  "state_bucket": "acme-tf-state",
+  "region": "us-east-1"
+}

@@ -1,0 +1,5 @@
+{
+  "task_name": "api",
+  "memory_mb": 1024,
+  "image_tag": "v2.4.1"
+}
