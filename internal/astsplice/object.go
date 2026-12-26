@@ -13,8 +13,8 @@ import (
 
 // ObjectEditor performs lossless, comment-preserving structural edits on an HCL object expression.
 type ObjectEditor struct {
-	src      []byte
-	filename string
+	src        []byte
+	filename   string
 	baseIndent string
 }
 

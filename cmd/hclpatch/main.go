@@ -54,7 +54,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs.Var(&paramFlags, "param", "Input parameter in key=value form (repeatable; value parsed as HCL literal if valid, else string)")
 
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, "Usage: hclpatch -patch <file> [-target <file>] [flags]\n\nFlags:\n")
+		_, _ = fmt.Fprintf(stderr, "Usage: hclpatch -patch <file> [-target <file>] [flags]\n\nFlags:\n")
 		fs.PrintDefaults()
 	}
 
@@ -62,16 +62,16 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 1
 	}
 	if patchPath == "" {
-		fmt.Fprintln(stderr, "error: -patch is required")
+		_, _ = fmt.Fprintln(stderr, "error: -patch is required")
 		fs.Usage()
 		return 1
 	}
 	if inPlace && targetPath == "" {
-		fmt.Fprintln(stderr, "error: -in-place requires -target")
+		_, _ = fmt.Fprintln(stderr, "error: -in-place requires -target")
 		return 1
 	}
 	if inPlace && outPath != "" {
-		fmt.Fprintln(stderr, "error: -in-place and -out are mutually exclusive")
+		_, _ = fmt.Fprintln(stderr, "error: -in-place and -out are mutually exclusive")
 		return 1
 	}
 
@@ -93,13 +93,13 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		targetBytes, err = io.ReadAll(stdin)
 	}
 	if err != nil {
-		fmt.Fprintf(stderr, "error reading target: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "error reading target: %v\n", err)
 		return 1
 	}
 
 	ctyParams, err := parseCLIParams(paramsJSON, paramFlags)
 	if err != nil {
-		fmt.Fprintf(stderr, "error parsing params: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "error parsing params: %v\n", err)
 		return 1
 	}
 
@@ -118,7 +118,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 
 	if checkOnly {
 		if showDiff && res.Changed {
-			fmt.Fprint(stdout, res.Diff(targetBytes, filename))
+			_, _ = fmt.Fprint(stdout, res.Diff(targetBytes, filename))
 		}
 		if res.Changed {
 			return 2
@@ -127,14 +127,14 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 
 	if showDiff {
-		fmt.Fprint(stdout, res.Diff(targetBytes, filename))
+		_, _ = fmt.Fprint(stdout, res.Diff(targetBytes, filename))
 		return 0
 	}
 
 	if inPlace {
 		if res.Changed {
 			if err := os.WriteFile(targetPath, res.Bytes, 0o644); err != nil {
-				fmt.Fprintf(stderr, "error writing %s: %v\n", targetPath, err)
+				_, _ = fmt.Fprintf(stderr, "error writing %s: %v\n", targetPath, err)
 				return 1
 			}
 		}
@@ -143,7 +143,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 
 	if outPath != "" {
 		if err := os.WriteFile(outPath, res.Bytes, 0o644); err != nil {
-			fmt.Fprintf(stderr, "error writing %s: %v\n", outPath, err)
+			_, _ = fmt.Fprintf(stderr, "error writing %s: %v\n", outPath, err)
 			return 1
 		}
 		return 0
@@ -151,7 +151,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 
 	_, err = stdout.Write(res.Bytes)
 	if err != nil {
-		fmt.Fprintf(stderr, "error writing stdout: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "error writing stdout: %v\n", err)
 		return 1
 	}
 	return 0
@@ -214,9 +214,9 @@ func parseParamValue(s string) cty.Value {
 func printDiags(w io.Writer, diags hcl.Diagnostics) {
 	for _, d := range diags {
 		if d.Subject != nil {
-			fmt.Fprintf(w, "%s: %s: %s\n", d.Subject.String(), d.Summary, d.Detail)
+			_, _ = fmt.Fprintf(w, "%s: %s: %s\n", d.Subject.String(), d.Summary, d.Detail)
 		} else {
-			fmt.Fprintf(w, "%s: %s\n", d.Summary, d.Detail)
+			_, _ = fmt.Fprintf(w, "%s: %s\n", d.Summary, d.Detail)
 		}
 	}
 }

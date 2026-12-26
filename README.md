@@ -204,3 +204,7 @@ Exit codes: `0` success/unchanged, `1` error, `2` changes needed (with `-check`)
 ## Patch Language Reference
 
 See [docs/dsl.md](docs/dsl.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

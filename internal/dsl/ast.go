@@ -90,9 +90,9 @@ type SelectOp struct {
 	Range    hcl.Range
 }
 
-func (*SelectOp) opNode()            {}
+func (*SelectOp) opNode()              {}
 func (o *SelectOp) OpRange() hcl.Range { return o.Range }
-func (*SelectOp) OpKind() string     { return "select" }
+func (*SelectOp) OpKind() string       { return "select" }
 
 // SetOp creates or updates an attribute.
 type SetOp struct {
@@ -107,9 +107,9 @@ type SetOp struct {
 	Range       hcl.Range
 }
 
-func (*SetOp) opNode()            {}
+func (*SetOp) opNode()              {}
 func (o *SetOp) OpRange() hcl.Range { return o.Range }
-func (*SetOp) OpKind() string     { return "set" }
+func (*SetOp) OpKind() string       { return "set" }
 
 // RemoveOp deletes an attribute.
 type RemoveOp struct {
@@ -121,9 +121,9 @@ type RemoveOp struct {
 	Range       hcl.Range
 }
 
-func (*RemoveOp) opNode()            {}
+func (*RemoveOp) opNode()              {}
 func (o *RemoveOp) OpRange() hcl.Range { return o.Range }
-func (*RemoveOp) OpKind() string     { return "remove" }
+func (*RemoveOp) OpKind() string       { return "remove" }
 
 // RenameOp renames an attribute key while preserving its value and comments.
 type RenameOp struct {
@@ -136,9 +136,9 @@ type RenameOp struct {
 	Range       hcl.Range
 }
 
-func (*RenameOp) opNode()            {}
+func (*RenameOp) opNode()              {}
 func (o *RenameOp) OpRange() hcl.Range { return o.Range }
-func (*RenameOp) OpKind() string     { return "rename" }
+func (*RenameOp) OpKind() string       { return "rename" }
 
 // PatchObjectOp structurally mutates keys inside an HCL object expression.
 type PatchObjectOp struct {
@@ -151,9 +151,9 @@ type PatchObjectOp struct {
 	Range           hcl.Range
 }
 
-func (*PatchObjectOp) opNode()            {}
+func (*PatchObjectOp) opNode()              {}
 func (o *PatchObjectOp) OpRange() hcl.Range { return o.Range }
-func (*PatchObjectOp) OpKind() string     { return "patch_object" }
+func (*PatchObjectOp) OpKind() string       { return "patch_object" }
 
 // ObjectSubOp is a sub-operation inside `patch_object`.
 type ObjectSubOp interface {
@@ -173,7 +173,7 @@ type ObjectSetOp struct {
 	Range      hcl.Range
 }
 
-func (*ObjectSetOp) objectSubOp()        {}
+func (*ObjectSetOp) objectSubOp()            {}
 func (o *ObjectSetOp) SubOpRange() hcl.Range { return o.Range }
 
 // ObjectRemoveOp deletes a key from an object expression.
@@ -185,7 +185,7 @@ type ObjectRemoveOp struct {
 	Range      hcl.Range
 }
 
-func (*ObjectRemoveOp) objectSubOp()        {}
+func (*ObjectRemoveOp) objectSubOp()            {}
 func (o *ObjectRemoveOp) SubOpRange() hcl.Range { return o.Range }
 
 // ObjectRenameOp renames a key inside an object expression.
@@ -198,7 +198,7 @@ type ObjectRenameOp struct {
 	Range      hcl.Range
 }
 
-func (*ObjectRenameOp) objectSubOp()        {}
+func (*ObjectRenameOp) objectSubOp()            {}
 func (o *ObjectRenameOp) SubOpRange() hcl.Range { return o.Range }
 
 // ObjectMergeOp merges a map/object of evaluated values into an object expression.
@@ -210,7 +210,7 @@ type ObjectMergeOp struct {
 	Range   hcl.Range
 }
 
-func (*ObjectMergeOp) objectSubOp()        {}
+func (*ObjectMergeOp) objectSubOp()            {}
 func (o *ObjectMergeOp) SubOpRange() hcl.Range { return o.Range }
 
 // PatchListOp structurally mutates elements inside an HCL tuple/list expression.
@@ -224,9 +224,9 @@ type PatchListOp struct {
 	Range           hcl.Range
 }
 
-func (*PatchListOp) opNode()            {}
+func (*PatchListOp) opNode()              {}
 func (o *PatchListOp) OpRange() hcl.Range { return o.Range }
-func (*PatchListOp) OpKind() string     { return "patch_list" }
+func (*PatchListOp) OpKind() string       { return "patch_list" }
 
 // ListSubOp is a sub-operation inside `patch_list`.
 type ListSubOp interface {
@@ -245,7 +245,7 @@ type ListInsertOp struct {
 	Range   hcl.Range
 }
 
-func (*ListInsertOp) listSubOp()          {}
+func (*ListInsertOp) listSubOp()              {}
 func (o *ListInsertOp) SubOpRange() hcl.Range { return o.Range }
 
 // ListRemoveOp removes matching element(s) from a list expression.
@@ -257,7 +257,7 @@ type ListRemoveOp struct {
 	Range   hcl.Range
 }
 
-func (*ListRemoveOp) listSubOp()          {}
+func (*ListRemoveOp) listSubOp()              {}
 func (o *ListRemoveOp) SubOpRange() hcl.Range { return o.Range }
 
 // ListReplaceOp replaces matching element(s) in a list expression.
@@ -271,7 +271,7 @@ type ListReplaceOp struct {
 	Range      hcl.Range
 }
 
-func (*ListReplaceOp) listSubOp()          {}
+func (*ListReplaceOp) listSubOp()              {}
 func (o *ListReplaceOp) SubOpRange() hcl.Range { return o.Range }
 
 // BodyTemplate captures a verbatim HCL `body { ... }` block for quasiquote splicing.
@@ -294,9 +294,9 @@ type AddBlockOp struct {
 	Range    hcl.Range
 }
 
-func (*AddBlockOp) opNode()            {}
+func (*AddBlockOp) opNode()              {}
 func (o *AddBlockOp) OpRange() hcl.Range { return o.Range }
-func (*AddBlockOp) OpKind() string     { return "add_block" }
+func (*AddBlockOp) OpKind() string       { return "add_block" }
 
 // EnsureBlockOp finds a matching block (or creates one if absent) and runs nested Ops.
 type EnsureBlockOp struct {
@@ -311,9 +311,9 @@ type EnsureBlockOp struct {
 	Range    hcl.Range
 }
 
-func (*EnsureBlockOp) opNode()            {}
+func (*EnsureBlockOp) opNode()              {}
 func (o *EnsureBlockOp) OpRange() hcl.Range { return o.Range }
-func (*EnsureBlockOp) OpKind() string     { return "ensure_block" }
+func (*EnsureBlockOp) OpKind() string       { return "ensure_block" }
 
 // RemoveBlockOp removes matching child block(s).
 type RemoveBlockOp struct {
@@ -325,9 +325,9 @@ type RemoveBlockOp struct {
 	Range    hcl.Range
 }
 
-func (*RemoveBlockOp) opNode()            {}
+func (*RemoveBlockOp) opNode()              {}
 func (o *RemoveBlockOp) OpRange() hcl.Range { return o.Range }
-func (*RemoveBlockOp) OpKind() string     { return "remove_block" }
+func (*RemoveBlockOp) OpKind() string       { return "remove_block" }
 
 // RenameBlockOp renames block type and/or labels, optionally rewriting references.
 type RenameBlockOp struct {
@@ -342,9 +342,9 @@ type RenameBlockOp struct {
 	Range      hcl.Range
 }
 
-func (*RenameBlockOp) opNode()            {}
+func (*RenameBlockOp) opNode()              {}
 func (o *RenameBlockOp) OpRange() hcl.Range { return o.Range }
-func (*RenameBlockOp) OpKind() string     { return "rename_block" }
+func (*RenameBlockOp) OpKind() string       { return "rename_block" }
 
 // ReplaceRefOp rewrites HCL variable/traversal prefixes across the current body.
 type ReplaceRefOp struct {
@@ -355,9 +355,9 @@ type ReplaceRefOp struct {
 	Range   hcl.Range
 }
 
-func (*ReplaceRefOp) opNode()            {}
+func (*ReplaceRefOp) opNode()              {}
 func (o *ReplaceRefOp) OpRange() hcl.Range { return o.Range }
-func (*ReplaceRefOp) OpKind() string     { return "replace_ref" }
+func (*ReplaceRefOp) OpKind() string       { return "replace_ref" }
 
 // AssertOp evaluates a condition and fails the patch atomically if false.
 type AssertOp struct {
@@ -368,6 +368,6 @@ type AssertOp struct {
 	Range        hcl.Range
 }
 
-func (*AssertOp) opNode()            {}
+func (*AssertOp) opNode()              {}
 func (o *AssertOp) OpRange() hcl.Range { return o.Range }
-func (*AssertOp) OpKind() string     { return "assert" }
+func (*AssertOp) OpKind() string       { return "assert" }
