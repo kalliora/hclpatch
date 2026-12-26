@@ -1051,7 +1051,7 @@ func (e *Executor) insertBlock(
 	hdr.WriteString(blockType)
 	for _, l := range labels {
 		hdr.WriteByte(' ')
-		hdr.WriteString(fmt.Sprintf("%q", l))
+		_, _ = fmt.Fprintf(&hdr, "%q", l)
 	}
 	hdr.WriteString(" {\n")
 	if len(bodyBytes) > 0 {

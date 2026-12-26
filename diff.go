@@ -117,9 +117,9 @@ func unifiedDiff(orig, patched []byte, filename string) string {
 	}
 
 	var out strings.Builder
-	out.WriteString(fmt.Sprintf("--- a/%s\n+++ b/%s\n", filename, filename))
+	_, _ = fmt.Fprintf(&out, "--- a/%s\n+++ b/%s\n", filename, filename)
 	for _, h := range hunks {
-		out.WriteString(fmt.Sprintf("@@ -%d,%d +%d,%d @@\n", h.startA, h.countA, h.startB, h.countB))
+		_, _ = fmt.Fprintf(&out, "@@ -%d,%d +%d,%d @@\n", h.startA, h.countA, h.startB, h.countB)
 		for _, dl := range h.lines {
 			switch dl.kind {
 			case diffEqual:
